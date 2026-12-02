@@ -20,4 +20,5 @@ executable pom
   build-depends:
       base >= 4.11 && < 5
     , brick >= 2 && < 3
+    , process >= 1.6 && < 2
     , vty >= 6 && < 7

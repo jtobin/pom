@@ -14,11 +14,13 @@ import qualified Brick as B
 import qualified Brick.BChan as BC
 import qualified Brick.Widgets.Center as C
 import Control.Concurrent (forkIO, threadDelay)
-import Control.Monad (forever)
+import Control.Monad (forever, replicateM_, void, when)
 import Control.Monad.IO.Class (liftIO)
 import Data.List (intersperse)
 import GHC.Clock (getMonotonicTime)
 import qualified Graphics.Vty as V
+import System.Info (os)
+import qualified System.Process as P
 
 -- timer ----------------------------------------------------------------------
 
@@ -105,11 +107,18 @@ toggle = do
 reset :: B.EventM () State ()
 reset = B.modify $ \st -> st { st_timer = Stopped (duration (st_mode st)) }
 
--- | Ring the terminal bell.
+-- | Ring the terminal bell and, on macOS, play an alert sound thrice.
 bell :: B.EventM () State ()
 bell = do
   vty <- B.getVtyHandle
-  liftIO (V.ringTerminalBell (V.outputIface vty))
+  liftIO $ do
+    V.ringTerminalBell (V.outputIface vty)
+    when (os == "darwin") . void . forkIO . replicateM_ 3 $
+      P.readProcessWithExitCode "afplay" [chime] ""
+
+-- | Alert sound, for macOS.
+chime :: FilePath
+chime = "/System/Library/Sounds/Ping.aiff"
 
 -- drawing --------------------------------------------------------------------
 
