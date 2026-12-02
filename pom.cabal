@@ -2,6 +2,8 @@ cabal-version:      3.0
 name:               pom
 version:            0.1.0
 synopsis:           A simple pomodoro timer for the terminal.
+license:            MIT
+license-file:       LICENSE
 author:             Jared Tobin
 maintainer:         jared@jtobin.io
 category:           Utility

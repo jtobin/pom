@@ -1,5 +1,7 @@
 # pom
 
+![](https://img.shields.io/badge/license-MIT-brightgreen)
+
 A simple pomodoro timer for the terminal, in the spirit of the old
 [tomato timer](https://www.toptal.com/project-managers/tomato-timer).
 
