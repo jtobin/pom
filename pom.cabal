@@ -1,0 +1,23 @@
+cabal-version:      3.0
+name:               pom
+version:            0.1.0
+synopsis:           A simple pomodoro timer for the terminal.
+author:             Jared Tobin
+maintainer:         jared@jtobin.io
+category:           Utility
+build-type:         Simple
+tested-with:        GHC == 9.10.3
+description:
+  A simple pomodoro timer for the terminal, with 25-minute pomodoros,
+  5-minute short breaks, and 10-minute long breaks.
+
+executable pom
+  default-language: Haskell2010
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  ghc-options:
+      -Wall -threaded
+  build-depends:
+      base >= 4.11 && < 5
+    , brick >= 2 && < 3
+    , vty >= 6 && < 7
